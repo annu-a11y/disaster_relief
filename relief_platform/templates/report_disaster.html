@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Report Disaster | ReliefForce</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+       background-color: #cfe4f8;
+        margin: 0;
+        padding-top: 80px;
+      }
+
+      /* Navbar (reuse your fixed navbar CSS) */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 95%;
+        background-color: #fff;
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #ccc;
+        z-index: 999;
+      }
+
+      .navbar-brand {
+        font-size: 24px;
+        color: #26b164;
+        font-weight: bold;
+      }
+
+      .nav-links a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        color: #26b164;
+      }
+
+      /* Form container */
+      .form-container {
+        max-width: 600px;
+        margin: 5px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-container h2 {
+        text-align: center;
+        color: #1b7833;
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+
+      textarea {
+        resize: vertical;
+        height: 100px;
+      }
+
+      button {
+        background-color: #26b164;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      button:hover {
+        background-color: #1e9c56;
+      }
+
+      /* Footer (reuse previous footer CSS) */
+      footer {
+        background-color: #333;
+        color: white;
+        padding: 40px 20px 10px;
+        margin-top: 60px;
+        font-size: 14px;
+      }
+
+      .footer-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        max-width: 1200px;
+        margin: auto;
+        padding-bottom: 20px;
+      }
+
+      .footer-section {
+        flex: 1 1 250px;
+        margin-bottom: 20px;
+      }
+
+      .footer-section h4 {
+        color: #fff;
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        color: #ccc;
+        margin: 6px 0;
+        text-decoration: none;
+      }
+
+      .footer-section a:hover {
+        color: #fff;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 10px;
+        border-top: 1px solid #555;
+      }
+
+      .navbar-brands a {
+        text-decoration: none;
+        color: #ffffffff;
+        font-weight: 500;
+        margin-left: 20px;
+       
+        
+        
+
+      }
+       .navbar-brands a:hover {
+        color: #26b164;
+      }
+      .nav-actions {
+        background-color: #5b4eff;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 6px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="navbar-brand">ReliefForce</div>
+      <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a style="color: blue;" href="{% url 'report_disaster' %}">Report</a>
+    
+        <a href="/catch_all/">Chat with AI</a>
+      </div>
+      <div class="navbar-brands">
+        <a href="{% url 'login' %}" class="nav-actions">Login</a>
+         <a style="background-color: #5b4eff;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 6px;
+        font-weight: bold;" href='/signup'>Regsiter As volunteer</a>
+
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-container">
+      <h2>Report a Disaster</h2>
+      <form method="POST" action="/doRepoert/">
+        {% if form.errors %}
+          <div class="error" style="color: red; margin-bottom: 10px;">
+            Please correct the errors below.
+          </div>
+        {% endif %}
+        {% if success_message %}
+          <div class="success" style="color: green; margin-bottom: 10px;">
+            {{ success_message }}
+          </div>
+        {% endif %}
+        {% if error_message %}
+          <div class="error" style="color: red; margin-bottom: 10px;">
+            {{ error_message }}
+          </div>
+        {% endif %}
+
+         {% if messages %}
+    {% for msg  in messages %}
+    <p class="#as" style="text-align: center;padding: 6px 0; background: rgb(49, 193, 1); border-radius: 4px; color: white;" class="msg fail">{{msg}}</p>
+    {% endfor %}
+    <hr />
+    {% endif %}
+
+        {% csrf_token %}
+        <label for="disaster_type">Disaster Type</label>
+        <select name="disaster_type" id="disaster_type" required>
+          <option value="">-- Select Disaster --</option>
+          <option value="Flood">Flood</option>
+          <option value="Fire">Fire</option>
+          <option value="Earthquake">Earthquake</option>
+          <option value="Cyclone">Cyclone</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="location">Location</label>
+        <input
+          type="text"
+          name="location"
+          id="location"
+          placeholder="Enter location"
+          required
+        />
+
+        <label for="phone">Phone Number</label>
+        <input
+          type="text"
+          name="phone"
+          id="phone"
+          placeholder="Enter 10-digit phone number"
+          required
+        />
+
+        <label for="description">Description</label>
+        <textarea
+          name="description"
+          id="description"
+          placeholder="Briefly describe the situation..."
+          required
+        ></textarea>
+
+        <button type="submit">Submit Report</button>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <p>📍 ReliefForce HQ, Disaster Lane, CityName</p>
+          <p>✉️ support@reliefforce.org</p>
+          <p>📞 +91 12345 67890</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Follow Us</h4>
+          <p>🌐 Facebook: /reliefforce</p>
+          <p>🐦 Twitter: @reliefforce</p>
+          <p>📸 Instagram: @reliefforce</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ReliefForce. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+
+  <script>
+    const phoneInput = document.getElementById("phone");
+
+    phoneInput.addEventListener("input", function () {
+      // Remove all non-digit characters
+      this.value = this.value.replace(/[^0-9]/g, "");
+
+      // Restrict to 10 digits even if pasted
+      if (this.value.length > 10) {
+        this.value = this.value.slice(0, 10);
+      }
+    });
+
+    function validateForm() {
+      const phone = phoneInput.value.trim();
+
+      if (phone.length !== 10) {
+        alert("Please enter a valid 10-digit phone number.");
+        return false;
+      }
+
+      return true;
+    }
+  </script>
+</html>

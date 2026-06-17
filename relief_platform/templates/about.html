@@ -1,0 +1,238 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>About | ReliefForce</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+        background-color: #cfe4f8;
+        color: #333;
+        padding-top: 80px;
+      }
+
+      /* Navbar */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background-color: #f8f8f8;
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e0e0e0;
+        z-index: 1000; /* ensures it stays above other content */
+      }
+
+      .navbar .navbar-brand {
+        font-size: 24px;
+        font-weight: bold;
+        color: #26b164;
+      }
+
+      .navbar .nav-links a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        color: #26b164;
+      }
+
+      /* About Section */
+      .about-section {
+        max-width: 1100px;
+        margin: auto;
+        padding: 30px 20px;
+      }
+
+      .about-section h2 {
+        font-size: 28px;
+        text-align: center;
+        margin-bottom: 30px;
+        color: #2b2b2b;
+      }
+
+      .about-content {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .about-text {
+        flex: 1 1 50px;
+      }
+
+      .about-text p {
+        font-size: 16px;
+        color: #444;
+      }
+
+      .about-image {
+        flex: 1 1 300px;
+        text-align: center;
+      }
+
+      .about-image img {
+        width: 100%;
+        max-width: 350px;
+        border-radius: 15px;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #333;
+        color: white;
+        padding: 40px 20px 10px;
+        margin-top: 60px;
+        font-size: 14px;
+      }
+
+      .footer-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        max-width: 1200px;
+        margin: auto;
+        padding-bottom: 20px;
+      }
+
+      .footer-section {
+        flex: 1 1 250px;
+        margin-bottom: 20px;
+      }
+
+      .footer-section h4 {
+        color: #fff;
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        color: #ccc;
+        margin: 6px 0;
+        text-decoration: none;
+      }
+
+      .footer-section a:hover {
+        color: #fff;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 10px;
+        border-top: 1px solid #555;
+      }
+
+      @media (max-width: 768px) {
+        .about-content {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+            .navbar .nav-actions a {
+        background-color: #5b4eff;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+</style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="navbar-brand">ReliefForce</div>
+      <div class="nav-links">
+        <a  href="{% url 'home' %}">Home</a>
+        <a style="color: blue;" href="{% url 'about' %}">About</a>
+        <a href="/report/">Report</a>
+        <a href="/catch_all/">Chat with AI</a>
+      </div>
+       <div class="nav-actions">
+        <a href="{% url 'login' %}">Login</a>
+         <a href='/signup'>Regsiter As volunteer</a>
+      </div>
+    </div>
+
+    <!-- Mission Section -->
+    <section class="about-section">
+      <h2>Our Mission</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>
+            At ReliefForce, we believe in building a better world by helping
+            communities recover faster, smarter, and with dignity. Our mission
+            is to unite volunteers, resources, and AI-powered coordination to
+            provide immediate and effective disaster relief. We grow with
+            compassion and tech-driven solutions, empowering every person
+            involved — from those who give to those who receive.
+          </p>
+        </div>
+        <div class="about-image">
+        <img  src="{% static 'boat.jpg'%}" alt="Hero image" />
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="about-section">
+      <h2>Our Story</h2>
+      <div class="about-content">
+        <div class="about-image">
+          <img  src="{% static 'sage.jpg'%}" alt="Our Story" />
+        </div>
+        <div class="about-text">
+          <p>
+            ReliefForce began as a grassroots project during a major flood
+            disaster in 2020. We saw a gap between willing volunteers and
+            real-time needs. So, we built a platform using AI and simple design
+            to match help requests to nearby responders instantly. Since then,
+            we’ve scaled across regions, built partnerships with NGOs, and
+            continue innovating to save lives and strengthen communities.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <p>📍 ReliefForce HQ, Disaster Lane, CityName</p>
+          <p>✉️ support@reliefforce.org</p>
+          <p>📞 +91 12345 67890</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Follow Us</h4>
+          <p>🌐 Facebook: /reliefforce</p>
+          <p>🐦 Twitter: @reliefforce</p>
+          <p>📸 Instagram: @reliefforce</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ReliefForce. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

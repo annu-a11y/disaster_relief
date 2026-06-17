@@ -1,0 +1,312 @@
+{
+  "intents": [
+    {
+      "tag": "flood",
+      "pattern": "What should I do during a flood?",
+      "response": "Turn off electricity and gas before evacuating if it’s safe to do so."
+    },
+    {
+      "tag": "flood",
+      "pattern": "How can I stay safe in a flood?",
+      "response": "Turn off electricity and gas before evacuating if it’s safe to do so."
+    },
+    {
+      "tag": "flood",
+      "pattern": "Steps to take if flood occurs?",
+      "response": "Prepare a go-bag and follow local evacuation orders."
+    },
+    {
+      "tag": "flood",
+      "pattern": "What are safety precautions for floods?",
+      "response": "Prepare a go-bag and follow local evacuation orders."
+    },
+    {
+      "tag": "flood",
+      "pattern": "My area is flooding, what should I do?",
+      "response": "Avoid walking or driving through water and listen to emergency updates."
+    },
+    {
+      "tag": "flood",
+      "pattern": "Should I evacuate during flood?",
+      "response": "Move to higher ground and stay away from floodwaters."
+    },
+    {
+      "tag": "flood",
+      "pattern": "Can I walk through flood waters?",
+      "response": "Move to higher ground and stay away from floodwaters."
+    },
+    {
+      "tag": "flood",
+      "pattern": "How do I prepare before flood season?",
+      "response": "Move to higher ground and stay away from floodwaters."
+    },
+    {
+      "tag": "flood",
+      "pattern": "What to pack for flood evacuation?",
+      "response": "Avoid walking or driving through water and listen to emergency updates."
+    },
+    {
+      "tag": "flood",
+      "pattern": "How can I protect my house from flood?",
+      "response": "Prepare a go-bag and follow local evacuation orders."
+    },
+    {
+      "tag": "fire",
+      "pattern": "What should I do in case of a fire?",
+      "response": "Stay low to avoid smoke and feel doors before opening them."
+    },
+    {
+      "tag": "fire",
+      "pattern": "How to stay safe in house fire?",
+      "response": "Install smoke alarms and have a fire escape plan."
+    },
+    {
+      "tag": "fire",
+      "pattern": "Fire broke out nearby, what now?",
+      "response": "Call emergency services and never re-enter a burning building."
+    },
+    {
+      "tag": "fire",
+      "pattern": "What not to do during a fire?",
+      "response": "Install smoke alarms and have a fire escape plan."
+    },
+    {
+      "tag": "fire",
+      "pattern": "Should I open hot doors in fire?",
+      "response": "Install smoke alarms and have a fire escape plan."
+    },
+    {
+      "tag": "fire",
+      "pattern": "How to escape building fire?",
+      "response": "Call emergency services and never re-enter a burning building."
+    },
+    {
+      "tag": "fire",
+      "pattern": "Best way to prevent fire at home?",
+      "response": "Call emergency services and never re-enter a burning building."
+    },
+    {
+      "tag": "fire",
+      "pattern": "Should I use elevators during fire?",
+      "response": "Call emergency services and never re-enter a burning building."
+    },
+    {
+      "tag": "fire",
+      "pattern": "Do I need a fire extinguisher at home?",
+      "response": "Stay low to avoid smoke and feel doors before opening them."
+    },
+    {
+      "tag": "fire",
+      "pattern": "What are signs of a fire hazard?",
+      "response": "Call emergency services and never re-enter a burning building."
+    },
+    {
+      "tag": "earthquake",
+      "pattern": "What to do during an earthquake?",
+      "response": "Secure heavy items in advance and have emergency supplies."
+    },
+    {
+      "tag": "earthquake",
+      "pattern": "Is it safe to go outside during earthquake?",
+      "response": "Wait for official notice before evacuating buildings."
+    },
+    {
+      "tag": "earthquake",
+      "pattern": "How to protect yourself from falling debris?",
+      "response": "Wait for official notice before evacuating buildings."
+    },
+    {
+      "tag": "earthquake",
+      "pattern": "Where to shelter during earthquake?",
+      "response": "Secure heavy items in advance and have emergency supplies."
+    },
+    {
+      "tag": "earthquake",
+      "pattern": "Can I use elevators during an earthquake?",
+      "response": "Secure heavy items in advance and have emergency supplies."
+    },
+    {
+      "tag": "earthquake",
+      "pattern": "How to prepare for earthquake emergency?",
+      "response": "Secure heavy items in advance and have emergency supplies."
+    },
+    {
+      "tag": "earthquake",
+      "pattern": "Should I run outside during a quake?",
+      "response": "Secure heavy items in advance and have emergency supplies."
+    },
+    {
+      "tag": "earthquake",
+      "pattern": "How to make my home earthquake-safe?",
+      "response": "Wait for official notice before evacuating buildings."
+    },
+    {
+      "tag": "earthquake",
+      "pattern": "What are early signs of an earthquake?",
+      "response": "Drop, cover, and hold on until shaking stops."
+    },
+    {
+      "tag": "earthquake",
+      "pattern": "How long do earthquakes last?",
+      "response": "Secure heavy items in advance and have emergency supplies."
+    },
+    {
+      "tag": "storm",
+      "pattern": "How to prepare for a storm?",
+      "response": "Avoid plumbing and stay away from windows during storm."
+    },
+    {
+      "tag": "storm",
+      "pattern": "Is it safe to shower during storm?",
+      "response": "Don’t go outside unless absolutely necessary."
+    },
+    {
+      "tag": "storm",
+      "pattern": "What should I unplug during a storm?",
+      "response": "Follow weather alerts and prepare flashlights and batteries."
+    },
+    {
+      "tag": "storm",
+      "pattern": "Can I go outside in lightning storm?",
+      "response": "Follow weather alerts and prepare flashlights and batteries."
+    },
+    {
+      "tag": "storm",
+      "pattern": "How to avoid storm damage?",
+      "response": "Avoid plumbing and stay away from windows during storm."
+    },
+    {
+      "tag": "storm",
+      "pattern": "What to do in a thunderstorm?",
+      "response": "Don’t go outside unless absolutely necessary."
+    },
+    {
+      "tag": "storm",
+      "pattern": "What causes power outage during storm?",
+      "response": "Don’t go outside unless absolutely necessary."
+    },
+    {
+      "tag": "storm",
+      "pattern": "What should I store for storm emergency?",
+      "response": "Follow weather alerts and prepare flashlights and batteries."
+    },
+    {
+      "tag": "storm",
+      "pattern": "How to charge devices if power goes out?",
+      "response": "Don’t go outside unless absolutely necessary."
+    },
+    {
+      "tag": "storm",
+      "pattern": "What to do if lightning strikes nearby?",
+      "response": "Avoid plumbing and stay away from windows during storm."
+    },
+    {
+      "tag": "tsunami",
+      "pattern": "What are signs of an incoming tsunami?",
+      "response": "Prepare a tsunami kit and know your evacuation zone."
+    },
+    {
+      "tag": "tsunami",
+      "pattern": "What to do during tsunami alert?",
+      "response": "Do not wait to see the wave; evacuate early."
+    },
+    {
+      "tag": "tsunami",
+      "pattern": "Can I outrun a tsunami?",
+      "response": "Do not wait to see the wave; evacuate early."
+    },
+    {
+      "tag": "tsunami",
+      "pattern": "Where is safe during a tsunami?",
+      "response": "Prepare a tsunami kit and know your evacuation zone."
+    },
+    {
+      "tag": "tsunami",
+      "pattern": "How to evacuate in tsunami warning?",
+      "response": "Move to higher ground and stay away from the coast."
+    },
+    {
+      "tag": "tsunami",
+      "pattern": "What to pack in tsunami emergency kit?",
+      "response": "Do not wait to see the wave; evacuate early."
+    },
+    {
+      "tag": "tsunami",
+      "pattern": "Should I go to rooftop in tsunami?",
+      "response": "Listen to official warnings and do not return until cleared."
+    },
+    {
+      "tag": "tsunami",
+      "pattern": "What to do after tsunami hits?",
+      "response": "Do not wait to see the wave; evacuate early."
+    },
+    {
+      "tag": "tsunami",
+      "pattern": "Can I swim in tsunami water?",
+      "response": "Prepare a tsunami kit and know your evacuation zone."
+    },
+    {
+      "tag": "tsunami",
+      "pattern": "Are tsunami waves visible from shore?",
+      "response": "Prepare a tsunami kit and know your evacuation zone."
+    },
+    {
+      "tag": "greetings",
+      "pattern": "Hi",
+      "response": "Hello! How can I help you today?"
+    },
+        {
+      "tag": "greetings",
+      "pattern": "Hii",
+      "response": "Hello! How can I help you today?"
+    },
+         {
+      "tag": "greetings",
+      "pattern": "hi",
+      "response": "Hello! How can I help you today?"
+    },
+
+         {
+      "tag": "greetings",
+      "pattern": "hii",
+      "response": "Hello! How can I help you today?"
+    },
+
+            {
+      "tag": "greetings",
+      "pattern": "Hiii",
+      "response": "Hello! How can I help you today?"
+    },
+    {
+      "tag": "greetings",
+      "pattern": "Hello",
+      "response": "Hi there! What can I do for you?"
+    },
+    {
+      "tag": "greetings",
+      "pattern": "Hey",
+      "response": "Hey! How are you doing?"
+    },
+    
+    {
+      "tag": "smalltalk",
+      "pattern": "thank you",
+      "response": "You’re welcome! Always happy to help."
+    },
+    {
+      "tag": "smalltalk",
+      "pattern": "thanks",
+      "response": "No problem! Stay safe."
+    },
+    {
+      "tag": "smalltalk",
+      "pattern": "Goodbye",
+      "response": "Goodbye! Take care and stay safe."
+    },
+    {
+      "tag": "smalltalk",
+      "pattern": "Bye",
+      "response": "See you later! Stay safe."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ReliefForce - Disaster ChatBot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #cfe4f8;
+        color: #333;
+        padding-top: 30px;
+      }
+
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e0e0e0;
+        z-index: 1000;
+      }
+
+      .navbar .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #26b164;
+      }
+
+      .navbar ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      .navbar ul li a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .navbar .nav-actions a {
+        background-color: #5b4eff;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .chat-container {
+        max-width: 700px;
+        margin: 40px auto;
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      }
+
+      .chat-title {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 24px;
+        color: #5b4eff;
+      }
+
+      #chatbox {
+        height: 400px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        padding: 15px;
+        border-radius: 8px;
+        background-color: #fefefe;
+        margin-bottom: 20px;
+      }
+
+      #chatbox p {
+        margin: 8px 0;
+      }
+
+      .user-msg {
+        color: #333;
+      }
+
+      .bot-msg {
+        color: #26b164;
+      }
+
+      .input-area {
+        display: flex;
+        gap: 10px;
+      }
+
+      #message {
+        flex: 1;
+        padding: 12px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      button {
+        background-color: #5b4eff;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      button:hover {
+        background-color: #4a3fe0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="logo">ReliefForce</div>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="/report/">Report</a></li>
+        <li><a href="/catch_all/" style="color: blue;">Chat with AI</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="{% url 'login' %}">Login</a>
+         <a href='/signup'>Regsiter As volunteer</a>
+      </div>
+    </div>
+
+    <!-- Chat UI -->
+    <div class="chat-container">
+      <div class="chat-title">Ask Anything About Disasters</div>
+      <div id="chatbox"></div>
+      <div class="input-area">
+        <input id="message" type="text" placeholder="How may i help u?" />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <script>
+      function sendMessage() {
+        const messageInput = document.getElementById("message");
+        const message = messageInput.value.trim();
+        if (!message) {
+          alert("Please type a message.");
+          return;
+        }
+
+        const box = document.getElementById("chatbox");
+        box.innerHTML += `<p class="user-msg"><strong>You:</strong> ${message}</p>`;
+        messageInput.value = "";
+
+        fetch(`/chat/?message=${encodeURIComponent(message)}`)
+          .then(res => res.json())
+          .then(data => {
+            box.innerHTML += `<p class="bot-msg"><strong>Bot:</strong> ${data.response}</p>`;
+            box.scrollTop = box.scrollHeight;
+          });
+      }
+    </script>
+  </body>
+</html>
